@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (large CSV files — download separately)
+data/raw/*.csv
+data/processed/*.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Models (binary, regenerate via training)
+models/*.pkl
+!models/.gitkeep
+
+# Generated results (regenerate via train_all_datasets.py)
+results/meta_features.csv
+results/labeled_data.csv
+results/metrics.txt
+
+# Logs
+*.log

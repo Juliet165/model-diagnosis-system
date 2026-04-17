@@ -1,0 +1,13 @@
+dataset,model,f1,gap,rb_issues,ml_issues,agreement
+ionosphere,LR_weak,0.775,0.013,0,0,5/5
+ionosphere,LR_normal,0.91,0.045,0,0,5/5
+ionosphere,RF_normal,0.957,0.02,0,0,5/5
+ionosphere,RF_overfit,0.971,0.038,0,0,5/5
+banknote,LR_weak,0.959,0.001,0,0,5/5
+banknote,LR_normal,0.986,0.004,0,0,5/5
+banknote,RF_normal,0.989,0.003,0,0,5/5
+banknote,GB_overfit,0.981,0.017,0,0,5/5
+creditcard_fraud,LR_no_balance,0.286,0.0,3,3,5/5
+creditcard_fraud,LR_weak,0.0,0.0,3,3,5/5
+creditcard_fraud,RF_shallow,0.667,0.0,0,2,3/5
+creditcard_fraud,RF_deep,0.75,0.001,0,2,3/5
