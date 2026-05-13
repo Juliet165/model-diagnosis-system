@@ -1,6 +1,0 @@
-configuration,macro_f1,delta
-all_features,0.988,
-без baseline-нормализации,0.988,0.0
-без train-test gap,0.9445,-0.0435
-без imbalance-признаков,0.988,0.0
-без матрицы ошибок,0.9906,0.0025

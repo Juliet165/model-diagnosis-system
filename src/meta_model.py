@@ -93,6 +93,25 @@ class MetaModelTrainer:
         
         return self.model.predict(X)
     
+    def predict_proba(self, X):
+        """
+        Предсказание вероятностей наличия проблем
+        
+        Args:
+            X: признаки (n_samples, n_features)
+            
+        Returns:
+            np.ndarray (n_samples, n_labels) — вероятность класса 1 для каждой метки
+        """
+        if self.model is None:
+            raise ValueError("Model not trained yet")
+        
+        # MultiOutputClassifier.predict_proba возвращает список из n_labels массивов (n_samples, 2)
+        proba_list = self.model.predict_proba(X)
+        # Берём вероятность положительного класса для каждой метки
+        proba = np.column_stack([p[:, 1] for p in proba_list])
+        return proba
+    
     def evaluate(self, X_test, y_test):
         """
         Оценка качества мета-модели

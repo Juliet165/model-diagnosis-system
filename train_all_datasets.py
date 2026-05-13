@@ -25,17 +25,27 @@ def main():
     
     # Конфигурация датасетов с сэмплированием для больших
     dataset_configs = [
-        # Быстрые датасеты (используем полностью)
+        # ── Быстрые датасеты (используем полностью) ─────────────────────────
         {'filepath': 'data/raw/breast_cancer_sklearn.csv', 'target_column': 'target', 'name': 'breast_cancer', 'sample_size': None},
         {'filepath': 'data/raw/WineQT.csv', 'target_column': 'quality', 'name': 'wine_quality', 'sample_size': None},
         {'filepath': 'data/raw/heart.csv', 'target_column': 'target', 'name': 'heart_disease', 'sample_size': None},
         {'filepath': 'data/raw/diabetes.csv', 'target_column': 'Outcome', 'name': 'diabetes', 'sample_size': None},
-        # Большие датасеты (сэмплируем для ускорения)
+        {'filepath': 'data/raw/Titanic-Dataset.csv', 'target_column': 'Survived', 'name': 'titanic', 'sample_size': None,
+         'drop_columns': ['PassengerId', 'Name', 'Ticket', 'Cabin']},
+        {'filepath': 'data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv', 'target_column': 'Attrition', 'name': 'hr_attrition', 'sample_size': None,
+         'drop_columns': ['EmployeeNumber', 'EmployeeCount', 'Over18', 'StandardHours']},
+        # ── Средние датасеты ─────────────────────────────────────────────────
+        {'filepath': 'data/raw/fetal_health.csv', 'target_column': 'fetal_health', 'name': 'fetal_health', 'sample_size': None},
+        {'filepath': 'data/raw/healthcare-dataset-stroke-data.csv', 'target_column': 'stroke', 'name': 'stroke_prediction', 'sample_size': None,
+         'drop_columns': ['id']},
+        {'filepath': 'data/raw/spambase.csv', 'target_column': 'spam', 'name': 'spambase', 'sample_size': None},
+        # ── Большие датасеты (сэмплируем для ускорения) ──────────────────────
         {'filepath': 'data/raw/UCI_Credit_Card.csv', 'target_column': 'default.payment.next.month', 'name': 'credit_default', 'sample_size': 5000},
         {'filepath': 'data/raw/bank.csv', 'target_column': 'deposit', 'name': 'bank_marketing', 'sample_size': 3000},
         {'filepath': 'data/raw/mushrooms.csv', 'target_column': 'class', 'name': 'mushrooms', 'sample_size': 3000},
         {'filepath': 'data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv', 'target_column': 'Churn', 'name': 'churn', 'sample_size': None},
         {'filepath': 'data/raw/adult.csv', 'target_column': 'income', 'name': 'adult_income', 'sample_size': 5000},
+        {'filepath': 'data/raw/online_shoppers_intention.csv', 'target_column': 'Revenue', 'name': 'online_shoppers', 'sample_size': 5000},
     ]
     
     # ========================================================================
@@ -58,6 +68,12 @@ def main():
             if config['sample_size'] and len(df) > config['sample_size']:
                 print(f"  Sampling from {len(df)} to {config['sample_size']} rows...")
                 df = df.sample(n=config['sample_size'], random_state=42)
+            
+            # Удаляем неинформативные колонки (id, имена и т.п.), если указаны
+            if config.get('drop_columns'):
+                drop_cols = [c for c in config['drop_columns'] if c in df.columns]
+                if drop_cols:
+                    df = df.drop(columns=drop_cols)
             
             # Разделяем на X и y
             X = df.drop(columns=[config['target_column']])
@@ -132,13 +148,12 @@ def main():
     print()
     
     labeler = RuleBasedLabeler()
-    labels_df = labeler.generate_labels(meta_features_df)
+    # generate_labels returns full df: features + label columns (no concat needed)
+    labeled_data = labeler.generate_labels(meta_features_df)
     
     # Статистика
-    labeler.print_label_statistics(labels_df)
+    labeler.print_label_statistics(labeled_data)
     
-    # Объединяем с мета-признаками
-    labeled_data = pd.concat([meta_features_df, labels_df], axis=1)
     labeled_data.to_csv('results/labeled_data.csv', index=False)
     
     print(f"✓ Labeled data saved to results/labeled_data.csv")

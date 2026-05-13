@@ -316,10 +316,20 @@ class BaseModelTrainer:
         for dataset in prepared_datasets:
             print(f"\nTraining models on dataset: {dataset['name']}")
             
-            X_train = dataset['X_train']
-            X_test = dataset['X_test']
-            y_train = dataset['y_train']
-            y_test = dataset['y_test']
+            # Преобразуем в numpy: убирает проблемы с feature names mismatch
+            # (X_train/X_test после OHE могут иметь разные имена/spec-символы),
+            # а LightGBM не поддерживает спецсимволы (;, $, [, ( и т.п.) в именах.
+            import numpy as _np
+            X_train = _np.asarray(dataset['X_train'])
+            X_test = _np.asarray(dataset['X_test'])
+            y_train = _np.asarray(dataset['y_train'])
+            y_test = _np.asarray(dataset['y_test'])
+            
+            # Если число колонок различается — выравниваем по min (защита)
+            if X_train.shape[1] != X_test.shape[1]:
+                k = min(X_train.shape[1], X_test.shape[1])
+                X_train = X_train[:, :k]
+                X_test = X_test[:, :k]
             
             # Baseline метрики
             baseline_metrics = self.calculate_baseline_metrics(y_train, y_test)

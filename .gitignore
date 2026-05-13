@@ -26,6 +26,7 @@ Thumbs.db
 
 # Data (large CSV files — download separately)
 data/raw/*.csv
+data/raw/**/*.csv
 data/processed/*.csv
 !data/raw/.gitkeep
 !data/processed/.gitkeep

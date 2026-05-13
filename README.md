@@ -121,4 +121,4 @@ python3 diagnose.py \
 
 ## License
 
-This project was developed as a diploma thesis at BSU FPMI (2026).
+This project was developed as a diploma thesis at BSU FAMCS (2026).
